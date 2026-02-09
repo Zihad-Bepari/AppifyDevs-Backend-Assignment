@@ -23,6 +23,10 @@ export class SignUp {
         @IsNotEmpty()
         repet_password: string;
         
+        @ApiProperty({ example: "01712345678" })
+        @IsNotEmpty()
+        phone: string
+
         @IsOptional()
         role?: Role
 }
