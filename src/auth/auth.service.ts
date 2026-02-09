@@ -41,7 +41,7 @@ export class AuthService {
 }
 
 
-   async signin(dto: SignIn) {
+  async signin(dto: SignIn) {
     const user = await this.prisma.user.findUnique({
       where: { email: dto.email },
     });
@@ -54,15 +54,21 @@ export class AuthService {
     if (!passwordValid) {
       throw new UnauthorizedException('Invalid credentials');
     }
-
-    const token = this.jwt.sign({
+    const payload = {
       sub: user.id,
+      email: user.email,
       role: user.role,
-    });
+    };
+    const accessToken  =await this.jwt.signAsync(payload);
 
     return {
       message: 'Login successful',
-      token,
+      accessToken ,
+      user: {
+        id: user.id,
+        email: user.email,
+        role: user.role,
+      },
     };
   }
    
