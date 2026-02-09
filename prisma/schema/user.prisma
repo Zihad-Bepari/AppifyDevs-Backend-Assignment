@@ -1,0 +1,22 @@
+model User {
+  id        String   @id @default(uuid())
+  userName  String           // optional
+  email     String   @unique
+  phone     String   @unique // optional
+  password  String
+  role      Role     @default(USER)
+  location  String?
+  image     String?  @db.VarChar(255)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  carts     Cart[]
+  orders    Order[]
+}
+
+enum Role {
+  USER
+  ADMIN
+}
