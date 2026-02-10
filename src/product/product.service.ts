@@ -48,4 +48,5 @@ export class ProductService {
     await this.prisma.product.delete({ where: { id } });
     return { message: 'Product deleted successfully' };
   }
+
 }
