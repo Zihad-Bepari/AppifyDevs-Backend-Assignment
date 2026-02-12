@@ -1,19 +1,29 @@
 model Order {
-  id        String   @id @default(uuid())
-  userId    String
-  total     Float
-  status    OrderStatus @default(PENDING)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          String      @id @default(uuid())
+  userId      String
+  productId   String
 
-  // Relations
-  user       User       @relation(fields: [userId], references: [id])
-  orderItems OrderItem[]
+  status      OrderStatus @default(PENDING)
+  totalAmount Decimal     @db.Decimal(10, 2)
+
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  product     Product     @relation(fields: [productId], references: [id])
+  user        User        @relation(fields: [userId], references: [id])
+  payment     Payment?
+}
+
+enum payment {
+  ONLINE
+  OFFLINE
 }
 
 enum OrderStatus {
   PENDING
   SHIPPED
   DELIVERED
+  PAID
+  FAILED
   CANCELLED
 }

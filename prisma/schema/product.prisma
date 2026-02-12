@@ -4,11 +4,11 @@ model Product {
   description String
   price       Float
   stock       Int
-  image       String  @db.VarChar(255)
+  image       String   @db.VarChar(255)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  // Relations
-  orderItems  OrderItem[]
   cartItems   CartItem[]
+  orders      Order[]           
+  payments    Payment[] @relation("PaymentToProduct")
 }

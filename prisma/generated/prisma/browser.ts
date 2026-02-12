@@ -33,10 +33,10 @@ export type CartItem = Prisma.CartItemModel
  */
 export type Order = Prisma.OrderModel
 /**
- * Model OrderItem
+ * Model Payment
  * 
  */
-export type OrderItem = Prisma.OrderItemModel
+export type Payment = Prisma.PaymentModel
 /**
  * Model Product
  * 

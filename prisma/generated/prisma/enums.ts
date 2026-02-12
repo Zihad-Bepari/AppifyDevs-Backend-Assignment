@@ -9,14 +9,34 @@
 * 🟢 You can import this file directly.
 */
 
+export const payment = {
+  ONLINE: 'ONLINE',
+  OFFLINE: 'OFFLINE'
+} as const
+
+export type payment = (typeof payment)[keyof typeof payment]
+
+
 export const OrderStatus = {
   PENDING: 'PENDING',
   SHIPPED: 'SHIPPED',
   DELIVERED: 'DELIVERED',
+  PAID: 'PAID',
+  FAILED: 'FAILED',
   CANCELLED: 'CANCELLED'
 } as const
 
 export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
+
+
+export const PaymentStatus = {
+  INITIATED: 'INITIATED',
+  PROCESSING: 'PROCESSING',
+  PAID: 'PAID',
+  FAILED: 'FAILED'
+} as const
+
+export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
 
 
 export const Role = {
